@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
-"""Loaf Achieved: A Flour-Dusted Robot's First Sourdough.
+"""Loaf achieved: the flour-dusted robot hoists its sourdough.
 
-Writes the bundled 1024x1024 picture to entry.png in the output directory.
+The picture ships beside this file as picture.jpg (1024x1024);
+running the program places it at entry.png for the judge.
 """
 
 import os
 import shutil
-from pathlib import Path
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(Path(__file__).with_name("picture.jpg"), output_dir / "entry.png")
+def present() -> None:
+    """Copy the bundled picture into the output folder."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(here, "picture.jpg")
+    if os.path.getsize(source) > 1048576:
+        raise ValueError("picture is over the 1 MiB gate")
+    # The judge reads entry.png from the harness folder.
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    shutil.copyfile(source, os.path.join(folder, "entry.png"))
 
 
 if __name__ == "__main__":
-    main()
+    present()
